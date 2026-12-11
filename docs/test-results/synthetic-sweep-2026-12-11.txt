@@ -1,0 +1,25 @@
+YDOTCODE synthetic Lab sweep, 2026-12-11. SYNTHETIC IMAGES ONLY, not camera results.
+40 trials per row (40 for hand-drawn rows), 10 false-accept trials per row. 640x480 unless noted. Times are Node on a cloud VM, not a phone.
+
+baseline px10                  ok=40/40 wrong=0 falseAcc=0 med=6.5ms p95=18.5ms {}
+px 3                           ok=7/40 wrong=0 falseAcc=0 med=5.8ms p95=12.8ms {"no-dots":32,"low-contrast":1}
+px 4                           ok=35/40 wrong=0 falseAcc=0 med=6.1ms p95=15.1ms {"unreadable":5}
+px 5                           ok=40/40 wrong=0 falseAcc=0 med=6.2ms p95=7.7ms {}
+px 6                           ok=40/40 wrong=0 falseAcc=0 med=6.2ms p95=7.3ms {}
+px 8                           ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=12.8ms {}
+tilt<=10                       ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=9.6ms {}
+tilt<=20                       ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=7.6ms {}
+tilt<=30                       ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=8.6ms {}
+tilt<=40                       ok=36/40 wrong=0 falseAcc=0 med=6.2ms p95=16.2ms {"unreadable":4}
+tilt<=50                       ok=29/40 wrong=0 falseAcc=0 med=6.4ms p95=18.0ms {"unreadable":11}
+blur<=1                        ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=9.7ms {}
+blur<=2                        ok=40/40 wrong=0 falseAcc=0 med=6.0ms p95=8.4ms {}
+blur<=3                        ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=8.4ms {}
+noise<=10                      ok=40/40 wrong=0 falseAcc=0 med=6.1ms p95=7.0ms {}
+noise<=20                      ok=40/40 wrong=0 falseAcc=0 med=6.4ms p95=8.2ms {}
+px8 tilt25 blur1 noise6        ok=40/40 wrong=0 falseAcc=0 med=6.0ms p95=6.7ms {}
+px6 tilt25 blur1 noise6        ok=40/40 wrong=0 falseAcc=0 med=6.2ms p95=10.7ms {}
+1280x720 px5 tilt25            ok=40/40 wrong=0 falseAcc=0 med=17.8ms p95=29.1ms {}
+P2 hand-drawn j.06 sv.2 px10   ok=40/40 wrong=0 falseAcc=0 med=6.3ms p95=12.0ms {}
+P2 hand-drawn j.10 sv.3 px10   ok=38/40 wrong=0 falseAcc=0 med=6.4ms p95=15.3ms {"unreadable":2}
+P0 hand-drawn j.06 sv.2 px10   ok=40/40 wrong=0 falseAcc=0 med=6.2ms p95=10.6ms {}
