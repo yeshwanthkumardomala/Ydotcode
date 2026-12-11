@@ -95,7 +95,7 @@ export function rgbaToGray(rgba: ArrayLike<number>, out: Uint8Array): void {
   }
 }
 
-function binarize(s: Scratch, o: ScanOptions, scale: number): void {
+export function binarize(s: Scratch, o: ScanOptions, scale: number): void {
   const { w, h, gray, integral, bin } = s;
   const W1 = w + 1;
   for (let y = 0; y < h; y++) {
@@ -122,7 +122,7 @@ function binarize(s: Scratch, o: ScanOptions, scale: number): void {
   }
 }
 
-function findBlobs(s: Scratch, o: ScanOptions): Blob[] {
+export function findBlobs(s: Scratch, o: ScanOptions, maxFill = 0.97): Blob[] {
   const { w, h, bin, stack } = s;
   const maxArea = Math.max(50, o.maxBlobAreaFrac * w * h);
   const blobs: Blob[] = [];
@@ -172,7 +172,7 @@ function findBlobs(s: Scratch, o: ScanOptions): Blob[] {
     if (bw < 2 || bh < 2) continue;
     const fill = area / (bw * bh);
     const aspect = bw / bh;
-    if (fill < 0.45 || fill > 0.97 || aspect < 0.5 || aspect > 2) continue;
+    if (fill < 0.45 || fill > maxFill || aspect < 0.5 || aspect > 2) continue;
     blobs.push({ cx: sx / area, cy: sy / area, area, w: bw, h: bh });
   }
   return blobs;
@@ -232,7 +232,7 @@ function sampleBilinear(g: Uint8Array, w: number, h: number, x: number, y: numbe
   return g[i] * (1 - fx) * (1 - fy) + g[i + 1] * fx * (1 - fy) + g[i + w] * (1 - fx) * fy + g[i + w + 1] * fx * fy;
 }
 
-function sampleDisk(g: Uint8Array, w: number, h: number, x: number, y: number, rho: number): number {
+export function sampleDisk(g: Uint8Array, w: number, h: number, x: number, y: number, rho: number): number {
   const v = [
     sampleBilinear(g, w, h, x, y),
     sampleBilinear(g, w, h, x + rho, y),

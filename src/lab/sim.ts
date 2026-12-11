@@ -17,7 +17,7 @@ export function rng(seed: number): () => number {
   };
 }
 
-function gauss(r: () => number): number {
+export function gauss(r: () => number): number {
   const u = Math.max(1e-9, r());
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r());
 }
@@ -196,7 +196,7 @@ export function renderScene(model: MarkerModel | null, s: SceneParams): Uint8Arr
   return out;
 }
 
-function boxBlur(a: Float32Array, W: number, H: number, radius: number): void {
+export function boxBlur(a: Float32Array, W: number, H: number, radius: number): void {
   const r = Math.max(1, Math.round(radius));
   const tmp = new Float32Array(a.length);
   const pass = (src: Float32Array, dst: Float32Array, horizontal: boolean) => {
