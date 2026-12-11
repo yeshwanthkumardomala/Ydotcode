@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Studio } from './Studio';
+import { StudioHost } from './StudioHost';
 import { ScanView } from './ScanView';
 import { LabView } from './LabView';
 import { RegistryView } from './RegistryView';
@@ -50,7 +50,7 @@ export function App() {
         </header>
         <main>
           {/* All screens stay mounted so settings and results survive tab changes. */}
-          <section hidden={tab !== 'studio'}><Studio /></section>
+          <section hidden={tab !== 'studio'}><StudioHost /></section>
           <section hidden={tab !== 'scan'}><ScanView active={tab === 'scan'} /></section>
           <section hidden={tab !== 'lab'}><LabView /></section>
           <section hidden={tab !== 'registry'}>{tab === 'registry' && <RegistryView onCreate={() => go('studio')} />}</section>

@@ -11,6 +11,7 @@ export interface LabelRecord {
   widthMm: number;
   heightMm: number;
   status: Status;
+  kind?: 'cluster' | 'frame';
   createdAt: string;
   note: string;
 }
@@ -61,7 +62,7 @@ export class LocalRegistry {
     return this.list().find((r) => r.id === id);
   }
 
-  register(input: { id: string; name: string; profileId: number; widthMm: number; heightMm: number; note?: string }): LabelRecord {
+  register(input: { id: string; name: string; profileId: number; widthMm: number; heightMm: number; note?: string; kind?: 'cluster' | 'frame' }): LabelRecord {
     const all = this.list();
     if (all.some((r) => r.id === input.id)) throw new DuplicateIdError(input.id);
     const rec: LabelRecord = {
@@ -71,6 +72,7 @@ export class LocalRegistry {
       widthMm: input.widthMm,
       heightMm: input.heightMm,
       status: 'active',
+      kind: input.kind ?? 'cluster',
       createdAt: new Date().toISOString(),
       note: input.note ?? '',
     };

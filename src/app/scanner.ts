@@ -27,9 +27,10 @@ export interface ScanSettings {
   maxWidth: number; // frames are downscaled to this width before scanning
   minIntervalMs: number;
   facing: 'environment' | 'user';
+  minCodeDots: number;
   opts: Partial<ScanOptions>;
 }
-export const DEFAULT_SCAN_SETTINGS: ScanSettings = { maxWidth: 960, minIntervalMs: 60, facing: 'environment', opts: {} };
+export const DEFAULT_SCAN_SETTINGS: ScanSettings = { maxWidth: 960, minIntervalMs: 60, facing: 'environment', minCodeDots: 3, opts: {} };
 
 /** Drives camera -> canvas -> worker, one frame in flight at a time (no backlog, UI never blocks). */
 export class CameraScanner {
@@ -83,7 +84,7 @@ export class CameraScanner {
     ctx.drawImage(v, 0, 0, w, h);
     const rgba = ctx.getImageData(0, 0, w, h).data.buffer as ArrayBuffer;
     this.busy = true;
-    this.worker.postMessage({ rgba, w, h, opts: s.opts } satisfies WorkerRequest, [rgba]);
+    this.worker.postMessage({ rgba, w, h, opts: s.opts, minCodeDots: s.minCodeDots } satisfies WorkerRequest, [rgba]);
   };
 
   stop(): void {
@@ -101,7 +102,7 @@ export class CameraScanner {
 }
 
 /** Scan a still image file once. */
-export async function scanFile(file: File, opts: Partial<ScanOptions>, maxWidth = 1600): Promise<WorkerResponse> {
+export async function scanFile(file: File, opts: Partial<ScanOptions>, maxWidth = 1600, minCodeDots = 3): Promise<WorkerResponse> {
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, maxWidth / bmp.width);
   const w = Math.round(bmp.width * scale);
@@ -119,6 +120,6 @@ export async function scanFile(file: File, opts: Partial<ScanOptions>, maxWidth 
       worker.terminate();
       resolve(e.data);
     };
-    worker.postMessage({ rgba, w, h, opts } satisfies WorkerRequest, [rgba]);
+    worker.postMessage({ rgba, w, h, opts, minCodeDots } satisfies WorkerRequest, [rgba]);
   });
 }

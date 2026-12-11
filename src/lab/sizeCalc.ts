@@ -25,3 +25,24 @@ export function estimateScan(layout: ResolvedLayout, distanceCm: number, frameWi
   else verdict = 'too-small';
   return { distanceCm, frameWidthPx, fieldWidthMm, pxPerMm, pitchPx, anchorPx, fits, verdict };
 }
+
+export interface FrameEstimate {
+  distanceCm: number;
+  frameWidthPx: number;
+  cornerPx: number;
+  codePx: number;
+  verdict: SizeEstimate['verdict'];
+}
+
+/** Card-frame estimate: the whole card must fit in view, and the small code dots need a few pixels. */
+export function estimateFrame(card: { widthMm: number; heightMm: number; cornerMm: number; codeMm: number }, distanceCm: number, frameWidthPx: number, hfovDeg = 65): FrameEstimate {
+  const fieldW = 2 * distanceCm * 10 * Math.tan((hfovDeg * Math.PI) / 360);
+  const pxPerMm = frameWidthPx / fieldW;
+  const long = Math.max(card.widthMm, card.heightMm);
+  const short = Math.min(card.widthMm, card.heightMm);
+  const fits = long <= fieldW * 0.9 && short <= fieldW * 0.75 * 0.9;
+  const cornerPx = card.cornerMm * pxPerMm;
+  const codePx = card.codeMm * pxPerMm;
+  const verdict = !fits ? 'too-big' : codePx >= 5 && cornerPx >= 8 ? 'good' : codePx >= 3.5 && cornerPx >= 6 ? 'marginal' : 'too-small';
+  return { distanceCm, frameWidthPx, cornerPx, codePx, verdict };
+}

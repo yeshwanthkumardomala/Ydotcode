@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_BENCH, DEFAULT_SCENE, buildRandomModel, renderScene, runBench, type BenchConfig, type BenchResult } from '../lab/sim';
 import { PROFILES } from '../engine/protocol';
 import { Section, Stat, Stepper } from './fields';
+import { FrameLab } from './FrameLab';
 
 const SCENARIOS: { name: string; note: string; cfg: Partial<BenchConfig> }[] = [
   { name: 'Phone, normal', note: '640 px, slight tilt', cfg: { width: 640, height: 480, pxPerPitchMin: 6, pxPerPitchMax: 12, tiltMaxDeg: 25, blurMax: 1, noiseMax: 6, jitterMax: 0, sizeVarMax: 0 } },
@@ -11,6 +12,7 @@ const SCENARIOS: { name: string; note: string; cfg: Partial<BenchConfig> }[] = [
 ];
 
 export function LabView() {
+  const [mode, setMode] = useState<'cluster' | 'frame'>('cluster');
   const [cfg, setCfg] = useState<BenchConfig>({ ...DEFAULT_BENCH });
   const [scenario, setScenario] = useState(0);
   const [res, setRes] = useState<BenchResult | null>(null);
@@ -52,7 +54,17 @@ export function LabView() {
   };
   const rate = res ? Math.round((100 * res.correct) / res.trials) : null;
 
+  const modeSeg = (
+    <div className="seg modeseg" role="group" aria-label="What to test">
+      <button type="button" aria-pressed={mode === 'cluster'} onClick={() => setMode('cluster')}>Dot cluster</button>
+      <button type="button" aria-pressed={mode === 'frame'} onClick={() => setMode('frame')}>Card frame</button>
+    </div>
+  );
   return (
+    <div>
+      {modeSeg}
+      <div hidden={mode !== 'frame'}><FrameLab /></div>
+      <div hidden={mode !== 'cluster'}>
     <div className="labpage">
       <div className="labmain">
         <div className="callout">Simulated camera views run through the real scanner. Use this to compare settings, not as proof of real-world accuracy.</div>
@@ -103,6 +115,8 @@ export function LabView() {
           <Stepper label="Frame width" unit="px" value={cfg.width} min={160} max={1920} step={160} onChange={(v) => set({ width: Math.round(v), height: Math.round((v * 3) / 4) })} />
         </Section>
       </aside>
+    </div>
+      </div>
     </div>
   );
 }

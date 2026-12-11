@@ -31,7 +31,7 @@ function Ruler({ lengthMm, ppm, vertical }: { lengthMm: number; ppm: number; ver
 }
 
 /** True-scale label preview with millimetre rulers. */
-export function LabelCanvas({ svg, wMm, hMm }: { svg: string; wMm: number; hMm: number }) {
+export function LabelCanvas({ svg, wMm, hMm, backdrop }: { svg: string; wMm: number; hMm: number; backdrop?: string | null }) {
   const box = useRef<HTMLDivElement>(null);
   const [cw, setCw] = useState(480);
   useEffect(() => {
@@ -53,7 +53,7 @@ export function LabelCanvas({ svg, wMm, hMm }: { svg: string; wMm: number; hMm: 
         <div />
         <Ruler lengthMm={wMm} ppm={ppm} />
         <Ruler lengthMm={hMm} ppm={ppm} vertical />
-        <div className="paper" role="img" aria-label={`Label ${wMm} by ${hMm} millimetres`} dangerouslySetInnerHTML={{ __html: html || '' }} />
+        <div className="paper" style={backdrop ? { backgroundImage: `url(${backdrop})`, backgroundSize: '100% 100%' } : undefined} role="img" aria-label={`Label ${wMm} by ${hMm} millimetres`} dangerouslySetInnerHTML={{ __html: html || '' }} />
       </div>
     </div>
   );

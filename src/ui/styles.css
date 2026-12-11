@@ -216,3 +216,5 @@ progress{width:100%;height:6px;accent-color:var(--blue)}
 .idrow .btn{flex:none}
 .viewfinder .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .viewfinder canvas{z-index:1}.reticle,.statuspill,.fps{z-index:2}
+.modeseg{margin:4px 0 14px}
+@media (max-width:879px){.modeseg{display:flex}.modeseg button{flex:1;padding:0 8px}}

@@ -4,6 +4,8 @@ import { formatId } from '../engine/id';
 import { download } from '../app/download';
 import { Stat } from './fields';
 
+const shown = (r: { id: string; kind?: string }): string => (r.kind === 'frame' ? `Card ${r.id.slice(1)}` : formatId(r.id));
+
 export function RegistryView({ onCreate }: { onCreate: () => void }) {
   const reg = browserRegistry();
   const [, bump] = useState(0);
@@ -14,7 +16,7 @@ export function RegistryView({ onCreate }: { onCreate: () => void }) {
   const all = reg.list();
   const refresh = () => bump((n) => n + 1);
   const rows = useMemo(
-    () => all.filter((r) => (filter === 'all' || r.status === filter) && (q === '' || `${r.id} ${formatId(r.id)} ${r.name}`.toLowerCase().includes(q.toLowerCase()))),
+    () => all.filter((r) => (filter === 'all' || r.status === filter) && (q === '' || `${r.id} ${shown(r)} ${r.name}`.toLowerCase().includes(q.toLowerCase()))),
     [all, q, filter],
   );
   const count = (s: Status) => all.filter((r) => r.status === s).length;
@@ -61,17 +63,17 @@ export function RegistryView({ onCreate }: { onCreate: () => void }) {
         <ul className="reglist">
           {rows.map((r) => (
             <li key={r.id} className="regrow">
-              <div className="idcol"><span className="mono idtxt">{formatId(r.id)}</span><span className="nm">{r.name}</span></div>
+              <div className="idcol"><span className="mono idtxt">{shown(r)}</span><span className="nm">{r.name}</span></div>
               <span className="dim mono">{r.widthMm} × {r.heightMm} mm</span>
               <label className={`statsel s-${r.status}`}>
-                <span className="sr">Status of {formatId(r.id)}</span>
+                <span className="sr">Status of {shown(r)}</span>
                 <select value={r.status} onChange={(e) => { reg.setStatus(r.id, e.target.value as Status); refresh(); }}>
                   {STATUSES.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
                 </select>
               </label>
               {confirmId === r.id ? (
                 <span className="confirm">
-                  <button type="button" className="btn danger sm" onClick={() => { reg.remove(r.id); setConfirmId(null); refresh(); }}>Delete {formatId(r.id)}</button>
+                  <button type="button" className="btn danger sm" onClick={() => { reg.remove(r.id); setConfirmId(null); refresh(); }}>Delete {shown(r)}</button>
                   <button type="button" className="btn ghost sm" onClick={() => setConfirmId(null)}>Cancel</button>
                 </span>
               ) : (
